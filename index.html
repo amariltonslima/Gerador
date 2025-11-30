@@ -1,0 +1,570 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SISPAVS Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- VARIÁVEIS --- */
+        :root {
+            --primary: #10b981;       
+            --primary-dark: #047857;  
+            --bg-gradient-1: #f0fdf4; 
+            --bg-gradient-2: #d1fae5; 
+            --surface: #ffffff;       
+            --text-main: #111827;     
+            --text-sec: #6b7280;      
+            --border: #e5e7eb;        
+            --radius-lg: 16px;
+            --radius-sm: 8px;
+            --shadow-card: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        /* --- RESET --- */
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; outline: none; }
+
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background: linear-gradient(135deg, var(--bg-gradient-1) 0%, var(--bg-gradient-2) 100%);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* --- CONTAINER --- */
+        .container { 
+            width: 100%;
+            max-width: 700px; 
+            background: var(--surface); 
+            padding: 40px; 
+            border-radius: var(--radius-lg); 
+            box-shadow: var(--shadow-card);
+            border: 1px solid rgba(255,255,255,0.8);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 6px;
+            background: linear-gradient(to right, var(--primary), var(--primary-dark));
+        }
+
+        h2 { 
+            color: var(--primary-dark); 
+            text-align: center; 
+            margin: 10px 0 40px 0;
+            font-weight: 700;
+            font-size: 26px;
+            letter-spacing: -0.5px;
+        }
+        
+        h2 span {
+            display: block;
+            font-size: 0.55em;
+            color: var(--text-sec);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 5px;
+        }
+
+        /* --- FORMULÁRIOS --- */
+        .form-group { margin-bottom: 24px; }
+        
+        label { 
+            display: block; 
+            margin-bottom: 8px; 
+            font-weight: 600; 
+            color: var(--text-main);
+            font-size: 14px;
+        }
+
+        input, select { 
+            width: 100%; 
+            padding: 14px 16px; 
+            border: 2px solid var(--border); 
+            border-radius: var(--radius-sm); 
+            font-size: 15px; 
+            background-color: #f9fafb;
+            color: var(--text-main);
+            transition: all 0.3s ease;
+            font-family: inherit;
+            min-height: 52px;
+            appearance: none; 
+            -webkit-appearance: none;
+        }
+
+        select {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+            background-position: right 1rem center;
+            background-repeat: no-repeat;
+            background-size: 1.5em 1.5em;
+            padding-right: 2.5rem;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--primary);
+            background-color: #fff;
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15);
+        }
+
+        input::placeholder { color: #9ca3af; }
+
+        .row { display: flex; gap: 20px; }
+        .col { flex: 1; }
+
+        /* --- INFO BOX --- */
+        .info { 
+            font-size: 13px; 
+            color: #065f46; 
+            background: #d1fae5; 
+            padding: 16px; 
+            border-radius: var(--radius-sm);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .info::before {
+            content: 'ⓘ';
+            margin-right: 12px;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        #categoriaPrincipal {
+            background-color: #ecfdf5;
+            border-color: #a7f3d0;
+            color: var(--primary-dark);
+            font-weight: 600;
+        }
+
+        /* --- BOTÃO GERAR --- */
+        button.primary { 
+            width: 100%; 
+            padding: 18px; 
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white; 
+            border: none; 
+            border-radius: var(--radius-sm); 
+            font-size: 16px; 
+            font-weight: 600; 
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            cursor: pointer; 
+            transition: transform 0.2s, box-shadow 0.2s; 
+            margin-top: 10px; 
+            box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.3);
+        }
+
+        button.primary:hover { 
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.4);
+        }
+        button.primary:active { transform: translateY(0); }
+
+        /* --- RESULTADO --- */
+        .resultado-box { 
+            margin-top: 40px; 
+            padding-top: 30px;
+            border-top: 2px dashed var(--border);
+            display: none; 
+            animation: slideUp 0.4s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        textarea { 
+            width: 100%; 
+            height: 180px; 
+            padding: 20px; 
+            border: 1px solid var(--border); 
+            border-radius: var(--radius-sm); 
+            font-family: 'Poppins', sans-serif; 
+            font-size: 14px; 
+            line-height: 1.7; 
+            resize: vertical; 
+            background-color: #f8fafc; 
+            color: var(--text-main);
+        }
+        
+        button.copy { 
+            background-color: transparent; 
+            color: var(--text-sec); 
+            border: 2px solid var(--border); 
+            padding: 10px 24px; 
+            border-radius: 50px; 
+            cursor: pointer; 
+            font-weight: 600; 
+            font-size: 13px;
+            margin-top: 20px; 
+            float: right; 
+            transition: all 0.2s;
+            display: flex; align-items: center; gap: 8px;
+        }
+
+        button.copy:hover { 
+            border-color: var(--primary); 
+            color: var(--primary); 
+            background-color: #f0fdf4;
+        }
+
+        /* --- RODAPÉ COM MÚLTIPLOS BOTÕES --- */
+        .footer-section {
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap; /* Permite quebrar linha no mobile */
+            gap: 12px;
+        }
+
+        .btn-footer {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            background-color: #ecfdf5;
+            color: var(--primary-dark);
+            font-weight: 600;
+            padding: 12px 20px;
+            border-radius: 50px;
+            transition: all 0.3s;
+            font-size: 13px;
+            border: 1px solid transparent;
+            white-space: nowrap; /* Evita que o texto quebre dentro do botão */
+        }
+
+        .btn-footer:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(16, 185, 129, 0.25);
+        }
+
+        .icon-external { width: 14px; height: 14px; }
+
+        /* Utilitários */
+        .secao-input { display: none; animation: fadeIn 0.3s ease; }
+        .ativo { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Mobile */
+        @media (max-width: 600px) {
+            body { padding: 15px 10px; }
+            .container { padding: 25px 20px; }
+            .row { flex-direction: column; gap: 0; }
+            .col { margin-bottom: 24px; }
+            h2 { font-size: 22px; margin-bottom: 30px; }
+            button.copy { width: 100%; justify-content: center; float: none; }
+            
+            /* Botões do rodapé empilhados no celular */
+            .footer-section { flex-direction: column; gap: 10px; }
+            .btn-footer { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>SISPAVS <span>Gerador de Relatórios</span></h2>
+    
+    <div class="form-group">
+        <label for="categoriaPrincipal">📂 O que vamos registrar?</label>
+        <select id="categoriaPrincipal" onchange="mudarCategoria()">
+            <option value="vda">1. Visita Domiciliar Ambiental (VDA)</option>
+            <option value="reuniao">2. Reuniões</option>
+            <option value="articulacao">3. Articulação</option>
+        </select>
+    </div>
+
+    <div id="grupoVDA" class="secao-input ativo">
+        <div class="info">Dados da Visita (A equipe ficará maiúscula automaticamente).</div>
+
+        <div class="form-group">
+            <label for="acsName">Nome do ACS</label>
+            <input type="text" id="acsName" placeholder="Ex: João Silva">
+        </div>
+
+        <div class="row">
+            <div class="col">
+                <div class="form-group">
+                    <label for="teamLetter">Equipe</label>
+                    <input type="text" id="teamLetter" placeholder="Ex: A" maxlength="10">
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-group">
+                    <label for="microNum">Micro</label>
+                    <input type="number" id="microNum" placeholder="Ex: 05">
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="modeloVda">Tipo de Visita</label>
+            <select id="modeloVda">
+                <option value="0">🦟 Combate à Dengue</option>
+                <option value="1">🚮 Pontos Viciados / Cata-Bagulho</option>
+                <option value="2">♻️ Consumo Responsável e Dengue</option>
+                <option value="3">🚛 Descarte Correto e Canal 156</option>
+                <option value="4">🐶 Posse Responsável de Animais</option>
+            </select>
+        </div>
+    </div>
+
+    <div id="grupoReuniao" class="secao-input">
+        <div class="info">O sistema sorteará o texto automaticamente para variar os relatórios.</div>
+
+        <div class="form-group">
+            <label for="tipoReuniao">Tipo de Reunião</label>
+            <select id="tipoReuniao" onchange="atualizarInputsReuniao()">
+                <option value="pgrss">🏥 PGRSS</option>
+                <option value="conselho">👥 Conselho Gestor</option>
+                <option value="pavs">🌿 Equipe PAVS</option>
+                <option value="equipe">📝 Reunião de Equipe</option>
+                <option value="geral">📢 Reunião Geral de Unidade</option>
+            </select>
+        </div>
+
+        <div id="inputsEquipe" style="display:none;">
+            <div class="form-group">
+                <label for="reuniaoEquipeNome">Nome da Equipe (Ex: Laranja / A)</label>
+                <input type="text" id="reuniaoEquipeNome">
+            </div>
+            <div class="form-group">
+                <label for="reuniaoTopicos">Tópicos Abordados</label>
+                <input type="text" id="reuniaoTopicos" placeholder="Ex: metas, indicadores...">
+            </div>
+        </div>
+
+        <div id="inputsPavs" style="display:none;">
+             <div class="form-group">
+                <label for="reuniaoLocal">Local (Opcional)</label>
+                <input type="text" id="reuniaoLocal" placeholder="Ex: UBS Vila Nova">
+            </div>
+        </div>
+    </div>
+
+    <div id="grupoArticulacao" class="secao-input">
+        <div class="info">Preencha os campos variáveis da articulação.</div>
+
+        <div class="form-group">
+            <label for="tipoArticulacao">Subcategoria</label>
+            <select id="tipoArticulacao" onchange="atualizarInputsArticulacao()">
+                <option value="0">📌 Ação (Geral)</option>
+                <option value="1">🗣️ Comunidade / Lideranças</option>
+                <option value="2">🏢 Organizações / Projetos</option>
+                <option value="3">🎉 Eventos no Território</option>
+                <option value="4">🏫 Articulação com Escola</option>
+            </select>
+        </div>
+
+        <div class="form-group" id="divArtVar1">
+            <label id="lblArtVar1">Variável 1</label>
+            <input type="text" id="inputArtVar1">
+        </div>
+
+        <div class="form-group" id="divArtVar2">
+            <label id="lblArtVar2">Variável 2</label>
+            <input type="text" id="inputArtVar2">
+        </div>
+    </div>
+
+    <button class="primary" onclick="gerarTexto()">GERAR RELATÓRIO</button>
+
+    <div id="areaResultado" class="resultado-box">
+        <label>📝 Texto Gerado:</label>
+        <textarea id="textoFinal" readonly></textarea>
+        <button class="copy" onclick="copiarTexto()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            Copiar Texto
+        </button>
+    </div>
+
+    <div class="footer-section">
+        <a href="https://sispavs.prefeitura.sp.gov.br" target="_blank" class="btn-footer">
+            SISPAVS 
+            <svg class="icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+        </a>
+        <a href="https://sp156.prefeitura.sp.gov.br/portal/servicos" target="_blank" class="btn-footer">
+            Portal 156
+            <svg class="icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+        </a>
+        <a href="https://www.prefeitura.sp.gov.br/web/saude/atencao_basica/pavs" target="_blank" class="btn-footer">
+            PAVS
+            <svg class="icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+        </a>
+    </div>
+
+</div>
+
+<script>
+    function mudarCategoria() {
+        const cat = document.getElementById('categoriaPrincipal').value;
+        
+        document.getElementById('grupoVDA').classList.remove('ativo');
+        document.getElementById('grupoReuniao').classList.remove('ativo');
+        document.getElementById('grupoArticulacao').classList.remove('ativo');
+
+        if (cat === 'vda') {
+            document.getElementById('grupoVDA').classList.add('ativo');
+        } else if (cat === 'reuniao') {
+            document.getElementById('grupoReuniao').classList.add('ativo');
+            atualizarInputsReuniao();
+        } else if (cat === 'articulacao') {
+            document.getElementById('grupoArticulacao').classList.add('ativo');
+            atualizarInputsArticulacao();
+        }
+        document.getElementById('areaResultado').style.display = 'none';
+    }
+
+    function atualizarInputsReuniao() {
+        const tipo = document.getElementById('tipoReuniao').value;
+        document.getElementById('inputsEquipe').style.display = (tipo === 'equipe') ? 'block' : 'none';
+        document.getElementById('inputsPavs').style.display = (tipo === 'pavs') ? 'block' : 'none';
+    }
+
+    function atualizarInputsArticulacao() {
+        const tipo = document.getElementById('tipoArticulacao').value;
+        const div1 = document.getElementById('divArtVar1');
+        const div2 = document.getElementById('divArtVar2');
+        const lbl1 = document.getElementById('lblArtVar1');
+        const lbl2 = document.getElementById('lblArtVar2');
+
+        document.getElementById('inputArtVar1').value = '';
+        document.getElementById('inputArtVar2').value = '';
+
+        if (tipo == "0") { 
+            div1.style.display = 'block'; lbl1.innerText = "Território (Onde ocorreu):";
+            div2.style.display = 'block'; lbl2.innerText = "Objetivo da ação:";
+        } else if (tipo == "1") { 
+            div1.style.display = 'block'; lbl1.innerText = "Tema da atividade (convite):";
+            div2.style.display = 'none';
+        } else if (tipo == "2") { 
+            div1.style.display = 'block'; lbl1.innerText = "Nome da UBS:";
+            div2.style.display = 'none';
+        } else if (tipo == "3") { 
+            div1.style.display = 'none'; div2.style.display = 'none';
+        } else if (tipo == "4") { 
+            div1.style.display = 'block'; lbl1.innerText = "Nome da UBS:";
+            div2.style.display = 'block'; lbl2.innerText = "Nome do Projeto:";
+        }
+    }
+
+    const textosVDA = [
+        "Foi realizada VDA com ACS [NOME] da equipe [EQUIPE] micro [MICRO], com objetivo de sensibilizar os moradores sobre a importância do combate à dengue e a necessidade de realizar o descarte correto de resíduos. Esse problema, que afeta o território, tem uma forte relação com a proliferação do mosquito Aedes aegypti, transmissor da doença. Durante a visita, foram orientados os moradores quanto à eliminação de focos de água parada e ao descarte adequado de lixo, medidas fundamentais para evitar a disseminação da dengue e proteger a saúde da comunidade.",
+        "VDA com ACS [NOME] da equipe [EQUIPE] micro [MICRO], com o objetivo de conscientizar os moradores sobre os pontos viciados de descarte irregular de lixo e os malefícios que eles trazem para a comunidade. Esse problema, que atinge o território, contribui para o aumento de vetores de doenças, mau cheiro e degradação do ambiente. Durante a visita, foram orientados os moradores sobre a importância de manter a limpeza dos espaços públicos, denunciar pontos viciados e descartar corretamente os resíduos. Também foram divulgados os serviços disponíveis para a população, como o Cata-Bagulho, o serviço 156 e os Ecopontos, que são alternativas seguras e adequadas para o descarte de móveis velhos, entulhos e outros materiais, contribuindo para a preservação da saúde e do bem-estar de todos.",
+        "VDA com ACS [NOME] da equipe [EQUIPE] micro [MICRO], com o objetivo de sensibilizar os munícipes sobre a importância do descarte correto de resíduos. Durante a ação, foram abordados temas como consumo responsável, os impactos dos pontos viciados de lixo e a relação entre o acúmulo de resíduos e a proliferação do mosquito transmissor da dengue. A iniciativa visa promover a conscientização da população e incentivar práticas mais sustentáveis para a saúde e o meio ambiente.",
+        "Foi realizada VDA com ACS [NOME] da equipe [EQUIPE] micro [MICRO], com o objetivo de sensibilizar os moradores sobre a importância do descarte correto de resíduos e divulgar os serviços oferecidos pelo canal 156. Durante a visita, foram fornecidas orientações sobre a forma adequada de separação e descarte do lixo, além de informações sobre como solicitar a coleta de grandes volumes, denunciar pontos de descarte irregular e utilizar os serviços públicos de limpeza urbana por meio do 156. A ação teve como finalidade estimular o engajamento da comunidade na manutenção da limpeza do território.",
+        "VDA com ACS [NOME], equipe [EQUIPE] micro [MICRO] com foco na conscientização sobre a posse responsável de animais. Durante a ação, foram abordados temas como cuidados adequados com a saúde dos pets, vacinação, controle populacional por meio da castração e a importância da prevenção de zoonoses. A iniciativa busca orientar os munícipes sobre a responsabilidade de manter o bem-estar dos animais e seu impacto na saúde pública."
+    ];
+
+    const textosReunioes = {
+        'pgrss': ["Foi realizada uma reunião sobre o Plano de Gerenciamento de Resíduos de Serviços de Saúde (PGRSS) com a presença da gerente da unidade e da gestora ambiental local. Durante o encontro, foram discutidos temas relacionados à gestão adequada dos resíduos, implementação de melhorias nos processos e cumprimento das normativas vigentes.", "Realizou-se uma reunião para tratar do Plano de Gerenciamento de Resíduos de Serviços de Saúde (PGRSS), contando com a presença da gerente da unidade e da gestora ambiental local. Na ocasião, foram abordadas questões referentes à correta destinação dos resíduos, estratégias para otimização dos processos e alinhamento às regulamentações aplicáveis."],
+        'conselho': ["Foi realizada a reunião do Conselho Gestor com a participação de membros da comunidade, promovendo o diálogo e a troca de informações sobre as necessidades e melhorias para a unidade. Durante o encontro, foram discutidas demandas, propostas de ações e estratégias para aprimorar os serviços oferecidos, garantindo a participação ativa da comunidade na gestão.", "A reunião do Conselho Gestor foi realizada com a presença de membros da comunidade, proporcionando um espaço para debate e alinhamento sobre questões pertinentes à unidade. Foram abordadas demandas locais, sugestões de melhorias e estratégias para fortalecer a participação social na gestão dos serviços de saúde."],
+        'pavs': ["Foi realizada uma reunião do PAVS com a participação da gestora ambiental e dos agentes de promoção ambiental da equipe. Durante o encontro, foram discutidas estratégias para fortalecer as ações socioambientais no território, alinhadas aos eixos temáticos do programa, como biodiversidade e arborização, gerenciamento de resíduos sólidos, horta e alimentação saudável, entre outros. A reunião também abordou a articulação com parceiros locais e a comunidade para promover ambientes mais saudáveis e sustentáveis.", "Foi realizada uma reunião PAVS no(a) [LOCAL], com a participação da gestora ambiental e dos agentes de promoção ambiental da equipe. O encontro teve como objetivo discutir e planejar ações socioambientais alinhadas aos eixos temáticos do programa, visando fortalecer a integração entre saúde e meio ambiente na comunidade atendida."],
+        'equipe': ["Foi realizada a participação na reunião de equipe [EQUIPE], na qual foram discutidos temas relevantes para o aprimoramento das atividades e alinhamento das estratégias de trabalho. Durante o encontro, foram abordados tópicos como [TOPICOS], visando fortalecer a colaboração entre os membros da equipe e alcançar os objetivos propostos.", "Participação na reunião da equipe [EQUIPE], com a presença dos Agentes Comunitários de Saúde e do Agente de Promoção Ambiental. Durante o encontro, os ACS apresentaram as demandas de saúde ambiental identificadas no território, incluindo questões como descarte inadequado de resíduos, focos de vetores e condições sanitárias das moradias. Essas informações foram discutidas em conjunto para planejar ações integradas que promovam melhorias nas condições ambientais e de saúde da comunidade, fortalecendo a colaboração entre os profissionais e a efetividade das intervenções."],
+        'geral': [
+            "Participação na Reunião Geral da Unidade, onde foram repassados informes administrativos, alinhamento de fluxos de trabalho e discussão sobre indicadores de saúde, visando a melhoria contínua dos processos e integração entre as equipes.",
+            "Presença na Reunião Geral da Unidade para discussão de pautas administrativas, organização dos serviços e planejamento de ações integradas, fortalecendo a comunicação interna e o funcionamento da UBS."
+        ]
+    };
+
+    const textosArticulacao = [
+        "Foi realizada uma articulação no território [VAR1], visando ao planejamento de futuras ações com o objetivo de [VAR2]. Essa iniciativa busca promover a integração entre os diversos atores locais, fortalecendo as estratégias de promoção da saúde e sustentabilidade ambiental na comunidade.",
+        "O Agente de Promoção Ambiental realizou contato com lideranças comunitárias convidando-as para participar de atividade voltada ao [VAR1].",
+        "O APA fez contato com organizações do território para apresentar as ações ambientais da UBS [VAR1] e identificar possibilidades de integração e parceria em atividades socioambientais.",
+        "O APA realizou articulação com parceiros do território visando o planejamento de evento de conscientização ambiental. Foram discutidas possibilidades de atividades, apoios e participação de diferentes instituições.",
+        "O Agente de Promoção Ambiental da UBS [VAR1] entrou em contato com a escola para propor parceria em ações de educação ambiental, incluindo sensibilizações, rodas de conversa e participação no projeto [VAR2]. Foi solicitado o agendamento de um momento para alinhamento das atividades."
+    ];
+
+    function gerarTexto() {
+        const categoria = document.getElementById('categoriaPrincipal').value;
+        let textoFinal = "";
+
+        if (categoria === 'vda') {
+            const nome = document.getElementById('acsName').value.trim();
+            const equipe = document.getElementById('teamLetter').value.trim().toUpperCase();
+            const micro = document.getElementById('microNum').value.trim();
+            const modelo = document.getElementById('modeloVda').value;
+
+            if (!nome || !equipe || !micro) { alert("Preencha Nome, Equipe e Micro."); return; }
+            textoFinal = textosVDA[modelo].replace("[NOME]", nome).replace("[EQUIPE]", equipe).replace("[MICRO]", micro);
+        } 
+        else if (categoria === 'reuniao') {
+            const tipo = document.getElementById('tipoReuniao').value;
+            const lista = textosReunioes[tipo];
+            const index = Math.floor(Math.random() * lista.length);
+            let base = lista[index];
+            const eqNome = document.getElementById('reuniaoEquipeNome').value.trim();
+            const topicos = document.getElementById('reuniaoTopicos').value.trim();
+            const local = document.getElementById('reuniaoLocal').value.trim();
+
+            if (tipo === 'equipe') {
+                if (!eqNome) { alert("Preencha o nome da Equipe."); return; }
+                if (index === 0 && !topicos) { alert("Preencha os Tópicos Abordados."); return; }
+                base = base.replace("[EQUIPE]", eqNome).replace("[TOPICOS]", topicos);
+            }
+            if (tipo === 'pavs') { base = base.replace("[LOCAL]", local || "_____________"); }
+            textoFinal = base;
+        }
+        else if (categoria === 'articulacao') {
+            const tipo = document.getElementById('tipoArticulacao').value; 
+            let base = textosArticulacao[tipo];
+            const var1 = document.getElementById('inputArtVar1').value.trim();
+            const var2 = document.getElementById('inputArtVar2').value.trim();
+            
+            if (tipo == "0" && (!var1 || !var2)) { alert("Preencha o Território e o Objetivo."); return; }
+            if ((tipo == "1" || tipo == "2") && !var1) { alert("Preencha a Variável 1."); return; }
+            if (tipo == "4" && (!var1 || !var2)) { alert("Preencha UBS e Projeto."); return; }
+
+            textoFinal = base.replace("[VAR1]", var1).replace("[VAR2]", var2);
+        }
+
+        document.getElementById('textoFinal').value = textoFinal;
+        document.getElementById('areaResultado').style.display = 'block';
+        document.getElementById('areaResultado').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function copiarTexto() {
+        const textarea = document.getElementById('textoFinal');
+        textarea.select();
+        document.execCommand('copy');
+        const btn = document.querySelector('button.copy');
+        const original = btn.innerHTML;
+        
+        btn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg> Copiado!`;
+        btn.style.borderColor = "var(--primary)";
+        btn.style.color = "var(--primary)";
+        btn.style.backgroundColor = "#f0fdf4";
+        
+        setTimeout(() => {
+            btn.innerHTML = original;
+            btn.style.borderColor = "";
+            btn.style.color = "";
+            btn.style.backgroundColor = "";
+        }, 2000);
+    }
+    
+    window.onload = function() { mudarCategoria(); }
+</script>
+
+</body>
+</html>
+```
